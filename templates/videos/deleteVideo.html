@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Video{% endblock %}
+
+{% block content %}
+
+<div class="flex items-center justify-center min-h-[80vh]">
+
+  <div class="w-full max-w-md">
+
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+
+        <h2 class="text-xl font-bold text-red-600 mb-3">
+            ¿Eliminar video?
+        </h2>
+
+        <p class="text-slate-600 mb-4">
+            Esta acción no se puede deshacer.
+        </p>
+
+        <!-- Info del video -->
+        <div class="bg-slate-100 rounded-xl p-3 mb-4 text-sm text-left">
+            <p><strong>Nombre:</strong> {{ video.nombre_video }}</p>
+            <p><strong>Extensión:</strong> {{ video.extension_video }}</p>
+            <p><strong>Tamaño:</strong> {{ video.tamanio_video }} MB</p>
+        </div>
+
+        {% if error %}
+        <div class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="flex gap-2">
+                <button type="submit"
+                class="w-full bg-red-400 text-white py-2 rounded-xl font-semibold hover:bg-red-800 transition  hover:cursor-pointer">
+                    <i class="fa-solid fa-trash mr-1"></i>
+                    Sí, eliminar
+                </button>
+
+                <a href="{% url 'videos' %}"
+                class="w-full text-center bg-slate-300 py-2 rounded-xl font-semibold hover:bg-slate-400 transition">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

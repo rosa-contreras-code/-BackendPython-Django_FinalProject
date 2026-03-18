@@ -1,0 +1,27 @@
+* {
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.navbar-brand {
+  font-family: "Playwrite NZ Basic", cursive;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+
+
+h2{
+    font-family: "SN Pro", sans-serif;
+}
+
+thead tr th{
+    font-weight: 600;
+}
+
+.tasks a{
+    text-decoration: none;
+}

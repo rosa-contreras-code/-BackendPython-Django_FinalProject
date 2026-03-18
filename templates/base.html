@@ -1,0 +1,69 @@
+{% load tailwind_tags %}
+{% load static %}
+{% load django_browser_reload %}
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}Pro Gol- Videos{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <a href="https://www.flaticon.es/iconos-gratis/video" title="vídeo iconos"></a>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Edu+VIC+WA+NT+Hand+Pre:wght@400..700&family=Jost:wght@600&family=Nunito:wght@200..1000&family=Playwrite+NZ+Basic:wght@100..400&family=Raleway:ital,wght@0,100..900;1,100..900&family=SN+Pro:ital,wght@0,200..900;1,200..900&family=Savate:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" >
+
+   {% tailwind_css %}
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-sky-950 text-white backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <p class="flex items-center gap-2 rounded-xl px-2 py-1">
+        <span class="inline-flex h-8 w-25 items-center justify-center rounded-xl bg-sky-900 text-sm font-semibold text-white transition hover:bg-sky-700 hover:cursor-pointer">
+          <img src="{% static 'img/video.png' %}" class="w-6 h-6 invert" alt="logo">
+          <a href="{% url 'inicio' %}" class="text-sm font-semibold tracking-tight">
+          Pro Gol
+          </a>
+        </span>
+      </p>
+
+      <nav class="flex items-center gap-2 w-auto">
+        <a href="{% url 'usuarios' %}"
+          class="rounded-xl px-3 py-2 text-sm font-medium text-slate-100 transition hover:bg-slate-100 hover:text-slate-900">
+          Usuarios
+        </a>
+        <a href="{% url 'videos' %}"
+          class="rounded-xl px-3 py-2 text-sm font-medium text-slate-100 transition hover:bg-slate-100 hover:text-slate-900">
+          Videos
+        </a>
+        <a href="{% url 'logout' %}"
+          class="rounded-xl bg-slate-800 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.99]">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Cerrar sesión
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container mx-auto p-6">
+
+  {% if messages %}
+      {% for message in messages %}
+          <div class="bg-green-200 text-green-900 p-3 rounded mb-3">
+              {{ message }}
+          </div>
+      {% endfor %}
+  {% endif %}
+
+  {% block content %}
+  {% endblock %}
+  {% django_browser_reload_script %}
+  </div>
+</body>
+</html>

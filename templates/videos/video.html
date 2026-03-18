@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Subir Videos{% endblock %}
+
+{% block content %}
+
+<div class="flex items-center justify-center min-h-[80vh]">
+
+  <div class="w-full max-w-md">
+
+    <!-- Header -->
+    <div class="mb-6 flex flex-col items-center gap-2">
+
+        <h1 class="text-2xl font-bold text-sky-900">
+            Nuevo Video
+        </h1>
+
+        <p class="text-sm text-slate-500">
+            Captura la información del video
+        </p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow-md p-6">
+
+        {% if error %}
+        <div class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="bg-green-100 text-green-700 p-2 rounded mb-4 text-sm">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Nombre -->
+            <label class="block text-sm font-semibold mb-1">
+                Nombre del video
+            </label>
+            <input type="text" name="nombre_video"
+            class="w-full rounded-xl border border-slate-300 p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-sky-500">
+
+            <!-- Extensión -->
+            <label class="block text-sm font-semibold mb-1">
+                Extensión
+            </label>
+            <input type="text" name="extension_video"
+            class="w-full rounded-xl border border-slate-300 p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-sky-500">
+
+            <!-- Tamaño -->
+            <label class="block text-sm font-semibold mb-1">
+                Tamaño (MB)
+            </label>
+            <input type="text" name="tamanio_video"
+            class="w-full rounded-xl border border-slate-300 p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-sky-500">
+
+            <!-- Botón -->
+            <button type="submit"
+            class="w-full bg-sky-900 text-white py-2 rounded-xl font-semibold hover:bg-sky-700 transition">
+            <i class="fa-solid fa-floppy-disk"></i>
+                Guardar Video
+            </button>
+
+        </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

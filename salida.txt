@@ -1,0 +1,2 @@
+COROSA | Rosa Contreras | 2 | Video1 | Test video 1 | mov | 2.3 | Video2 | Test video 2 | mpg | 1.0
+TEST2ETAPA | Rosa Contreras | 3 | Test1 | Video 1 | mov | 3.0 | Test2 | Video 2 | mov | 1.2 | Test3 | Video 3 | mpg | 2.5

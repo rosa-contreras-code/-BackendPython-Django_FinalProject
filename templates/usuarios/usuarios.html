@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+
+<div class="flex items-center justify-center min-h-[80vh]">
+
+  <div class="w-full max-w-4xl">
+
+    <!-- Header -->
+    <div class="mb-6 flex flex-col items-center gap-2">
+        <h1 class="text-2xl font-bold text-sky-900">
+            Usuarios
+        </h1>
+
+        <p class="text-sm text-slate-500">
+            Consulta y administración de usuarios
+        </p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow-md p-6">
+
+        <!-- Mensajes -->
+        {% if error %}
+        <div class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Botón nuevo -->
+        <div class="mb-4 flex justify-end">
+            <a href="{% url 'usuario' %}"
+            class="bg-sky-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-sky-700 transition">
+            <i class="fa-solid fa-plus mr-1"></i>
+              Nuevo Usuario
+            </a>
+        </div>
+
+        <!-- Buscador -->
+        <form method="GET" class="mb-5">
+            <div class="flex gap-2">
+
+                <input type="text" name="buscar"
+                placeholder="Buscar usuario..."
+                value="{{ request.GET.buscar }}"
+                class="flex-1 rounded-xl border border-slate-300 p-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+
+                <button type="submit"
+                class="bg-sky-900 text-white px-4 rounded-xl hover:bg-sky-700 transition">
+                <i class="fa-solid fa-magnifying-glass mr-1"></i>
+                    Buscar
+                </button>
+
+                <a href="{% url 'usuarios' %}"
+                class="bg-slate-300 text-slate-800 px-4 rounded-xl flex items-center hover:bg-slate-400 transition">
+                <i class="fa-regular fa-circle-xmark mr-1"></i> 
+                    Limpiar
+                </a>
+
+            </div>
+        </form>
+
+        <!-- Tabla -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+
+                <thead class="bg-sky-900 text-white">
+                    <tr>
+                        <th class="p-3">Num Nómina</th>
+                        <th class="p-3">Nombre</th>
+                        <th class="p-3 text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for u in usuarios %}
+                    <tr class="border-t hover:bg-slate-50">
+
+                        <td class="p-3">{{ u.id }}</td>
+                        <td class="p-3">{{ u.nombre }}</td>
+
+                        <td class="p-3 text-center flex gap-2 justify-center">
+
+                            <a href="{% url 'editUsuario' u.id %}"
+                            class="bg-amber-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-yellow-500 transition">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>
+                              Editar
+                            </a>
+
+                            <a href="{% url 'deleteUsuario' u.id %}"
+                            class="bg-red-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-600 transition">
+                            <i class="fa-solid fa-trash mr-1"></i>
+                              Eliminar
+                            </a>
+
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="p-4 text-center text-slate-500">
+                            No se encontraron usuarios.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- Paginación -->
+        <div class="flex justify-between items-center mt-5 text-sm">
+
+            <div>
+                {% if usuarios.has_previous %}
+                    <a href="?buscar={{ request.GET.buscar }}&page=1"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Primera</a>
+
+                    <a href="?buscar={{ request.GET.buscar }}&page={{ usuarios.previous_page_number }}"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Anterior</a>
+                {% endif %}
+            </div>
+
+            <span class="text-slate-600">
+                Página {{ usuarios.number }} de {{ usuarios.paginator.num_pages }}
+            </span>
+
+            <div>
+                {% if usuarios.has_next %}
+                    <a href="?buscar={{ request.GET.buscar }}&page={{ usuarios.next_page_number }}"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Siguiente</a>
+
+                    <a href="?buscar={{ request.GET.buscar }}&page={{ usuarios.paginator.num_pages }}"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Última</a>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Videos{% endblock %}
+
+{% block content %}
+
+<div class="flex items-center justify-center min-h-[80vh]">
+
+  <div class="w-full max-w-5xl">
+
+    <!-- Header -->
+    <div class="mb-6 flex flex-col items-center gap-2">
+        <h1 class="text-2xl font-bold text-sky-900">
+            Videos
+        </h1>
+
+        <p class="text-sm text-slate-500">
+            Consulta y administración de videos
+        </p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow-md p-6">
+
+        <!-- Error -->
+        {% if error %}
+        <div class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Botón -->
+        <div class="mb-4 flex justify-end">
+            <a href="{% url 'video' %}"
+            class="bg-sky-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-sky-700 transition hover:cursor-pointer">
+                <i class="fa-solid fa-upload mr-1"></i>
+                Nuevo video
+            </a>
+        </div>
+
+        <!-- Buscador -->
+        <form method="GET" class="mb-5">
+            <div class="flex gap-2">
+
+                <input type="text" name="buscar"
+                placeholder="Buscar video..."
+                value="{{ request.GET.buscar }}"
+                class="flex-1 rounded-xl border border-slate-300 p-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+
+                <button type="submit"
+                class="bg-sky-900 text-white px-4 rounded-xl hover:bg-sky-700 transition">
+                <i class="fa-solid fa-magnifying-glass mr-1"></i>
+                    Buscar
+                </button>
+
+                <a href="{% url 'videos' %}"
+                class="bg-slate-300 text-slate-800 px-4 rounded-xl flex items-center hover:bg-slate-400 transition">
+                <i class="fa-regular fa-circle-xmark mr-1"></i> 
+                    Limpiar
+                </a>
+
+            </div>
+        </form>
+
+
+        <!-- Tabla -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+
+                <thead class="bg-sky-900 text-white">
+                    <tr>
+                        <th class="p-3">Nombre</th>
+                        <th class="p-3">Extensión</th>
+                        <th class="p-3">Tamaño (MB)</th>
+                        <th class="p-3">Autor</th>
+                        <th class="p-3 text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for v in videos %}
+                    <tr class="border-t hover:bg-slate-50 transition">
+
+                        <td class="p-3">{{ v.video.nombre_video }}</td>
+                        <td class="p-3">{{ v.video.extension_video }}</td>
+                        <td class="p-3">{{ v.video.tamanio_video }}</td>
+                        <td class="p-3">{{ v.usuario.nombre }}</td>
+
+                        <td class="p-3 text-center">
+                          <div class="flex gap-2 justify-center">
+
+                            <a href="{% url 'editVideo' v.video.id_video %}"
+                            class="bg-amber-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-amber-600 transition">
+                                <i class="fa-solid fa-pen-to-square mr-1"></i>
+                                Editar
+                            </a>
+
+                            <a href="{% url 'deleteVideo' v.video.id_video %}"
+                            class="bg-red-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-600 transition">
+                                <i class="fa-solid fa-trash mr-1"></i>
+                                Eliminar
+                            </a>
+
+                          </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="p-4 text-center text-slate-500">
+                            No hay videos registrados.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- Paginación (opcional si ya la usas) -->
+        {% if videos.has_other_pages %}
+        <div class="flex justify-between items-center mt-5 text-sm">
+
+            <div>
+                {% if videos.has_previous %}
+                    <a href="?page=1"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Primera</a>
+
+                    <a href="?page={{ videos.previous_page_number }}"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Anterior</a>
+                {% endif %}
+            </div>
+
+            <span class="text-slate-600">
+                Página {{ videos.number }} de {{ videos.paginator.num_pages }}
+            </span>
+
+            <div>
+                {% if videos.has_next %}
+                    <a href="?page={{ videos.next_page_number }}"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Siguiente</a>
+
+                    <a href="?page={{ videos.paginator.num_pages }}"
+                    class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Última</a>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
