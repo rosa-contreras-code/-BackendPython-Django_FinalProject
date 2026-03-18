@@ -1,8 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
 {% block title %}Usuarios{% endblock %}
-
 {% block content %}
 
 <div class="flex items-center justify-center min-h-[80vh]">
@@ -85,13 +83,15 @@
                         <td class="p-3 text-center flex gap-2 justify-center">
 
                             <a href="{% url 'editUsuario' u.id %}"
-                            class="bg-amber-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-yellow-500 transition">
+                            class="bg-amber-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-yellow-500
+                             transition">
                             <i class="fa-solid fa-pen-to-square mr-1"></i>
                               Editar
                             </a>
 
                             <a href="{% url 'deleteUsuario' u.id %}"
-                            class="bg-red-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-600 transition">
+                            class="bg-red-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-600 
+                            transition">
                             <i class="fa-solid fa-trash mr-1"></i>
                               Eliminar
                             </a>
@@ -137,13 +137,8 @@
                     class="px-2 py-1 bg-slate-200 rounded hover:bg-slate-300">Última</a>
                 {% endif %}
             </div>
-
         </div>
-
     </div>
-
   </div>
-
 </div>
-
 {% endblock %}

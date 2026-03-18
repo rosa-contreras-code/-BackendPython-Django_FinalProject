@@ -1,12 +1,9 @@
 {% extends 'base.html' %}
 {% load static %}
-
 {% block title %}Inicio{% endblock %}
-
 {% block content %}
 
 <div class="flex items-center justify-center min-h-[80vh]">
-
   <div class="w-full max-w-md">
 
     <!-- Header -->
@@ -52,9 +49,9 @@ function confirmar(){
     let nomina = "{{ usuario.id }}"
 
     return confirm(
-        `Bienvenido ${nombre}, tu número de nómina es ${nomina} y estás intentando subir ${cantidad} videos. ¿Es correcta la información?`
+        `Bienvenido ${nombre}, tu número de nómina es ${nomina} y estás intentando subir ${cantidad} 
+        videos. ¿Es correcta la información?`
     )
 }
 </script>
-
 {% endblock %}

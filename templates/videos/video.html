@@ -1,8 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
 {% block title %}Subir Videos{% endblock %}
-
 {% block content %}
 
 <div class="flex items-center justify-center min-h-[80vh]">
@@ -63,18 +61,13 @@
             class="w-full rounded-xl border border-slate-300 p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-sky-500">
 
             <!-- Botón -->
-            <button type="submit"
-            class="w-full bg-sky-900 text-white py-2 rounded-xl font-semibold hover:bg-sky-700 transition">
+            <button type="submit" class="w-full bg-sky-900 text-white py-2 rounded-xl font-semibold hover:bg-sky-700 
+            transition hover:cursor-pointer">
             <i class="fa-solid fa-floppy-disk"></i>
                 Guardar Video
             </button>
-
         </form>
-
     </div>
-
   </div>
-
 </div>
-
 {% endblock %}

@@ -1,8 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
 {% block title %}Videos{% endblock %}
-
 {% block content %}
 
 <div class="flex items-center justify-center min-h-[80vh]">
@@ -33,7 +31,8 @@
         <!-- Botón -->
         <div class="mb-4 flex justify-end">
             <a href="{% url 'video' %}"
-            class="bg-sky-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-sky-700 transition hover:cursor-pointer">
+            class="bg-sky-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-sky-700 transition 
+            hover:cursor-pointer">
                 <i class="fa-solid fa-upload mr-1"></i>
                 Nuevo video
             </a>
@@ -91,17 +90,18 @@
                           <div class="flex gap-2 justify-center">
 
                             <a href="{% url 'editVideo' v.video.id_video %}"
-                            class="bg-amber-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-amber-600 transition">
+                            class="bg-amber-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-amber-600 
+                            transition">
                                 <i class="fa-solid fa-pen-to-square mr-1"></i>
                                 Editar
                             </a>
 
                             <a href="{% url 'deleteVideo' v.video.id_video %}"
-                            class="bg-red-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-600 transition">
+                            class="bg-red-400 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-600 
+                            transition">
                                 <i class="fa-solid fa-trash mr-1"></i>
                                 Eliminar
                             </a>
-
                           </div>
                         </td>
 
@@ -119,7 +119,6 @@
             </table>
         </div>
 
-        <!-- Paginación (opcional si ya la usas) -->
         {% if videos.has_other_pages %}
         <div class="flex justify-between items-center mt-5 text-sm">
 
@@ -149,11 +148,7 @@
 
         </div>
         {% endif %}
-
     </div>
-
   </div>
-
 </div>
-
 {% endblock %}
