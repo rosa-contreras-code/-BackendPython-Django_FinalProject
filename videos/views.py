@@ -239,7 +239,7 @@ def confirmar_videos(request):
     return redirect("inicio")
 
 def form_videos(request):
-
+    """Vista del formulario para registrar el n número de videos que el usuario ingresó"""
     usuario_id = request.session.get('usuario_id')
     if not usuario_id:
         return redirect('login')
@@ -254,7 +254,7 @@ def form_videos(request):
     })
 
 def guardar_videos(request):
-
+    """Guarda el n númro de registros nuevos de videos que el usuario ingresó"""
     usuario_id = request.session.get('usuario_id')
     if not usuario_id:
         return redirect('login')
@@ -314,10 +314,6 @@ def guardar_videos(request):
         return redirect("videos")
 
     return redirect("inicio")
-
-
-
-
 
 def subir_video(request):
     """
@@ -384,33 +380,6 @@ def subir_video(request):
 
     return render(request, "videos/video.html")
 
-# def mostrar_videos(request):
-#     """
-#     Muestra el listado de videos
-#     """
-#     #Validación de sesión
-#     usuario_id = request.session.get('usuario_id')
-#     if not usuario_id:
-#         return redirect('login')
-#     try:
-#         buscar = request.GET.get('buscar')
-#         if buscar:
-#             videos = Video.objects.filter(
-#                 Q(nombre_video__icontains=buscar) |
-#                 Q(extension_video__icontains=buscar) |
-#                 Q(tamanio_video__icontains=buscar)
-#             )
-#         else:
-#             videos = Video.objects.all()
-        
-#         paginator = Paginator(videos, 10)  # 10 videos por página
-#         page_number = request.GET.get('page')
-#         videos = paginator.get_page(page_number)
-#     except Exception:
-#         return render(request, 'videos/videos.html', {
-#             'error': 'Error al obtener los videos'
-#         })
-#     return render(request,'videos/videos.html',{'videos':videos} )
 def mostrar_videos(request):
     """
     Muestra el listado de videos
@@ -562,10 +531,6 @@ def deleteVideo(request, id):
 
     return render(request, 'videos/deleteVideo.html', context)
 
-# def clientes_list(request):
-#     clientes = Clientes.objects.all().order_by('cliente_id')
-#     return render(request, 'list.html', {'clientes':clientes})
-
 """
 =========================
 Funciones de validación
@@ -594,8 +559,3 @@ def validar_decimales(valor):
 def validar_MB(valor):
     "Valida que el tamaño de Mb no sea mayor a 3 ni menor a 0"
     return 0 <= valor <=  3
-
-
-
-#documentar avance 4
-#archivo para instalar lo necesario en env
